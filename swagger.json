@@ -1,0 +1,190 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "E-commerce API",
+        "description": "Built a RESTful E-commerce API using Node.js, Express, and MongoDB with robust and scalable architecture.",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000",
+            "description": "Base Url"
+        }
+    ],
+    "paths": {
+        "/api/product/": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Get Products",
+                "description": "Get all Products",
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "400": {
+                        "description": "Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/product/rate": {
+            "post": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Rate Product",
+                "description": "Rate a specefic Product",
+                "parameters": [
+                    {
+                        "name": "productId",
+                        "in": "query",
+                        "description": "Id of the Product",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "rating",
+                        "in": "query",
+                        "description": "Rating for the Product",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully Added"
+                    },
+                    "400": {
+                        "description": "Something went Wrong!"
+                    }
+                }
+            }
+        },
+        "/api/product/filter": {
+            "get": {
+                "tags": [
+                    "Product"
+                ],
+                "summary": "Filter Product",
+                "description": "Apply filter to user list",
+                "parameters": [
+                    {
+                        "name": "maxPrice",
+                        "in": "query",
+                        "description": "Maximum affordeble price",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "minPrice",
+                        "in": "query",
+                        "description": "Minimum Price",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },                    
+                    {
+                        "name": "category",
+                        "in": "query",
+                        "description": "Category",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully Added"
+                    },
+                    "400": {
+                        "description": "Something went Wrong!"
+                    }
+                }
+            }
+        },
+        "/api/user/register": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Register User",
+                "description": "Get added to users list",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Returns User Details"
+                    },
+                    "400": {
+                        "description": "Something went Wrong!"
+                    }
+                }
+            }
+        },
+        "/api/user/login": {
+            "post": {
+                "tags": [
+                    "User"
+                ],
+                "summary": "Login User",
+                "description": "Login to get token",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login Seccessful"
+                    },
+                    "400": {
+                        "description": "Invalid Credentials"
+                    }
+                }
+            }
+        }
+    }
+}

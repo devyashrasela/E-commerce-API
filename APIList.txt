@@ -1,0 +1,5 @@
+Products
+Get Products
+Add a product 
+Get one product
+Rate Product

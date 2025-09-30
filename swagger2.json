@@ -1,0 +1,107 @@
+{
+    "swagger":"2.0",
+    "info":{
+        "title":"E-commerce API",
+        "description":"API for E-commerce Application",
+        "version":"1.0.0"
+    },
+
+    "host":"localhost:3000",
+    "securityDefinitions":{
+        "JWT":{
+            "in":"header",
+            "name":"cookie",
+            "type":"apiKey"
+        }
+    },
+    "paths":{
+        "/api/product/":{
+            "get":{
+                "tags":["Products"],
+                "summary":"Get Products",
+                "description":"User will get all products",
+                "security":[{"JWT":{}}],
+                "responses":{
+                    "200":{
+                        "description":"OK"
+                    },
+                    "401":{
+                        "description":"Unauthorized"
+                    }
+                }
+            }
+        },
+        "/api/user/register":{
+            "post":{
+                "tags":["User"],
+                "summary":"Register",
+                "description":"User Registration to get added to user list",
+                "parameters":[
+                    {
+                        "in":"body",
+                        "name":"body",
+                        "description":"User info",
+                        "schema":{
+                            "type":"object",
+                            "properties":{
+                                "name":{
+                                    "type":"string"
+                                },
+                                "email":{
+                                    "type":"string"
+                                },
+                                "password":{
+                                    "type":"string"
+                                },
+                                "type":{
+                                    "type":"string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses":{
+                    "201":{
+                        "description":"User Added Successfully!"
+                    },
+                    "400":{
+                        "description":"Something went Wrong!"
+                    }
+                }
+            }
+        },
+        "/api/user/login":{
+            "post":{
+                "tags":["User"],
+                "summary":"Login",
+                "description":"User login to take tokens",
+                "parameters":[
+                    {
+                        "in":"body",
+                        "name":"body",
+                        "description":"User Credentials",
+                        "schema":{
+                            "type":"object",
+                            "properties":{
+                                "email":{
+                                    "type":"string"
+                                },
+                                "password":{
+                                    "type":"string"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "responses":{
+                    "200":{
+                        "description":"OK"
+                    },
+                    "400":{
+                        "description":"Incorrect Responses"
+                    }
+                }
+            }
+        }
+    }
+}
